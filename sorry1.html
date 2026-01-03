@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry Envelope</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+body {
+  background-color: #f0e6f6;
+}
+
+.envlope-wrapper {
+  height: 450px;
+  position: relative;
+}
+
+#envelope {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  margin: 150px auto;
+  cursor: pointer;
+  overflow: hidden; /* HIDE letter when closed */
+}
+
+.front {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.flap {
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-top: 100px solid #d9534f;
+  transform-origin: top;
+  z-index: 3;
+}
+
+.pocket {
+  border-left: 150px solid #f5a3a2;
+  border-right: 150px solid #f5a3a2;
+  border-bottom: 100px solid #ff6f61;
+  border-top: 100px solid transparent;
+  z-index: 5;
+}
+
+.letter {
+  position: absolute;
+  width: 260px;
+  height: 160px;
+  top: 80px;
+  left: 20px;
+  background: white;
+  border-radius: 6px;
+  text-align: center;
+  font-family: "Dancing Script", cursive;
+  padding: 15px;
+  z-index: 2;
+  transition: 0.4s;
+  color: #d9534f;
+  font-size: 18px;
+  transition: transform 0.05s ease;
+}
+
+/* Animation */
+.open .flap {
+  transform: rotateX(180deg);
+  transition: 0.4s;
+}
+
+.open {
+    overflow: visible;
+}
+
+.open .letter {
+  transform: translateY(-120px);
+  z-index:10;
+}
+
+.close .letter {
+  transform: translateY(0);
+  z-index: 2;
+}
+
+/* Buttons */
+.controls {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.controls button {
+  border: 2px solid #d9534f;
+  background: transparent;
+  color: #d9534f;
+  padding: 10px 25px;
+  margin: 0 10px;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: #d9534f;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="envlope-wrapper">
+  <div id="envelope" class="close">
+    <div class="front flap"></div>
+    <div class="front pocket"></div>
+
+    <div class="letter">
+      Dear babyy 💖<br><br>
+      Sorry babyy for hurting you<br>
+      and breaking your heart.<br>
+      Please forgive me ra🥺<br><br>
+      I ❤️ U soo much babyy
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <button id="open">Open</button>
+  <button id="close">Close</button>
+</div>
+
+<script>
+$(document).ready(function () {
+  $("#open").click(function () {
+    $("#envelope").addClass("open").removeClass("close");
+  });
+
+  $("#close").click(function () {
+    $("#envelope").addClass("close").removeClass("open");
+  });
+});
+</script>
+
+</body>
+</html>
